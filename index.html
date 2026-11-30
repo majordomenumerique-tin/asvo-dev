@@ -261,6 +261,307 @@ body.locked>*:not(#acc):not(#dev-bandeau):not(.toast){display:none!important}
 <script>window.__START=function(){
 const LOGO='data:image/png;base64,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';
 const EV=[
+/* Historique : messages réellement envoyés au groupe WhatsApp « ASVO WP 2026 » (19 août – 24 novembre 2026) */
+{id:'h26-bienvenue',d:'2026-08-19',cat:'info',v:'rentree',title:'Bienvenue sur le groupe ASVO WP 2026',l1:'Bienvenue',l2:'saison 2026',when:'Reprise lundi 31 août',h:'2026-08-19T14:38',msg:`Bonjour à tous,
+
+J’espère que vous avez passé de bonnes vacances ! 😊
+
+J’ai créé ce groupe uniquement pour vous transmettre toutes les informations importantes concernant la saison, communes à l’ensemble de nos adhérents, sans distinction de niveau ou de groupe.
+
+Afin de ne pas déranger tout le monde, seul moi pourrai envoyer des messages dans ce groupe. Vous ne pourrez donc pas répondre directement ici.
+ Si vous avez une question ou quelque chose à me demander, il vous suffira de m’envoyer un message en privé.
+
+Merci à tous et à très bientôt ! 😊
+
+Rémy
+
+Je vous informe que les entraînements reprennent le lundi 31 août, aux horaires que je vous ai communiqués lors de la reinscription en juin 
+
+Merci
+
+Rémy`},
+{id:'h26-forum-parmain',d:'2026-08-26',cat:'vie',v:'forum',title:'Forum de Parmain : besoin d’aide',l1:'Forum',l2:'de Parmain',when:'Samedi 5 septembre',h:'2026-08-26T17:18',msg:`Bonjour. 
+
+J'aurais besoin d'un peu d'aide pour le forum de  parmain le samedi 5 seprembre.
+
+Je suis déjà seule à lisle adam et donc pourrais pas être à parmain. 
+
+J'aurais besoin d'une personne le matin entre 09h30 et 14h
+Et 2 personnes entre 14h et 18h
+
+En attente de votre retour
+
+Rémy`},
+{id:'h26-reprise-loto',d:'2026-08-29',cat:'collecte',v:'loto',title:'Reprise et préparation du loto',l1:'Reprise',l2:'et loto',when:'Lundi 31 août · loto le 3 octobre',h:'2026-08-29T12:59',msg:`Bonjour à tous 😊
+
+Petit rappel :  reprise des entraînements  ce lundi 31 août ! 💪
+
+Comme la saison dernière, nous allons organiser, afin de récolter des fonds pour vos enfants, un loto le samedi 3 octobre 2026a Parmain 🎱🎁
+
+Pour préparer cet événement, je suis à la recherche de lots pour notre tombola, ainsi que des lots plus importants pour le loto. Si, par le biais de votre travail ou de vos connaissances, vous avez la possibilité de nous en apporter, ce serait vraiment génial ! 🙏
+
+Je suis également preneur d’objets dont vous ne voulez plus chez vous et qui pourraient aider à notre tombola. Il vous suffira de me les apporter lors des entraînements.
+
+Bien sûr, j’aurai également besoin de parents bénévoles pour aider à l’installation et au bon déroulement du loto le samedi 3 octobre. Toute aide sera la bienvenue !
+Il vous suffit de m'envoyer un texto
+
+Et enfin, n’hésitez surtout pas à venir participer à cette belle soirée avec nous ! 😄
+
+Merci d’avance pour votre aide et votre soutien.
+
+Rémy`},
+{id:'h26-tournoi-balanov',d:'2026-09-08',cat:'sport',v:'piscine',title:'Tournoi en mémoire de Ladislav Balanov',l1:'Tournoi',l2:'Balanov',when:'Ce week-end',h:'2026-09-08T09:27',msg:`Bonjour  a tous
+
+Ce week aura lieu un tournoi avec l'équipe elite de taverny en mémoire à mon ami balanov ladislav avec qui j'ai joué pendant 12 ans.
+
+Ce tournoi aura lieu à la piscine de taverny 
+
+Voici le programme  si vous souhaitez venir pour que votre enfant regarde le haut niveau du water-polo
+
+J'y serais tout le week end
+
+Rémy`},
+{id:'h26-champagne',d:'2026-09-16',cat:'collecte',v:'fete',title:'Champagne à 17 € avec Lionel',l1:'Champagne',l2:'17 €',when:'Sur commande',h:'2026-09-16T11:28',msg:`Bonjour  à tous 
+
+Si cela vous intéresse , Lionel peut avoir des bouteilles de champagne à 17 euros( il est bon)😉
+
+Soit voir directement avec lui ou avec moi
+
+Rémy`},
+{id:'h26-loto-rappel1',d:'2026-09-20',cat:'collecte',v:'loto',title:'Loto du 3 octobre : rappel',l1:'Loto',l2:'3 octobre',when:'Samedi 3 octobre',h:'2026-09-20T11:37',msg:`Bonjour à tous
+
+Rappel
+
+Nous organisons le samedi 3 octobre notre.2eme loto a parmain.
+
+Il y a encore de la place pour ceux qui souhaitent y participer.
+A gagner de nombreux lots d'une valeur de plus de 300 euros dont une tv 140 cm, trotinette électrique, montre connecté et encore d'autre lots.
+Pour s'inscrire, il suffit de m'envoyer le nom et le nombre de personnes
+
+J'ai également besoin de gros bras le matin entre 10h et 13h pour installer table et chaise.
+
+Merci Rémy`},
+{id:'h26-reunion-invit',d:'2026-09-20',cat:'admin',v:'reunion',title:'Réunion d’information de rentrée',l1:'Réunion',l2:'d’information',when:'Lundi 12 octobre',h:'2026-09-20T15:08',msg:`Bonjour à toutes et à tous,
+
+Je vous invite à une réunion d’information sur la nouvelle saison de l’association ASVO Waterpolo, qui aura lieu :
+
+📅 Lundi 12 octobre à 20h
+
+📍 Espace Magallon
+5 rue Bergeret, à L’Isle-Adam
+
+🚗 Pour vous garer, vous pourrez utiliser :
+le parking du gymnase Amellie Mauresmo,
+le parking de la place du marché,
+ou le parking de l’école Albert Camus.
+
+Cette réunion sera l’occasion de vous présenter les informations importantes concernant la saison à venir.
+
+🥂 Un pot de l’amitié sera servi à l’issue de la réunion.
+Votre présence est importante.
+Afin de préparer le pot de l'amitie, j'aurais besoin que vous me confirmiez votre présence(nom et nombre)
+
+Je reste bien entendu à votre disposition pour tout renseignement complémentaire.
+Merci d’avance pour votre présence.
+
+Rémy`},
+{id:'h26-cotisation',d:'2026-09-25',cat:'admin',v:'cotisation',title:'Cotisations : à régler avant fin septembre',l1:'Cotisations',l2:'à régler',when:'Fin septembre',h:'2026-09-25T10:01',msg:`Bonjour
+
+Nous arrivons à la fin du mois
+Pour des raisons d'assurance et de responsabilité, merci aux personnes qui ne l'ont pas encore fait de régler la cotisation la semaine prochaine.
+
+Ci joint pour ceux qui le souhaite le rib pour effectuer un virement 
+
+
+Merci d'avance de votre compréhension. 
+
+Rémy`},
+{id:'h26-jean-bouin',d:'2026-09-25',cat:'info',v:'fete',title:'Places gratuites au stade Jean-Bouin',l1:'Stade',l2:'Jean-Bouin',when:'Mercredi 30 septembre',h:'2026-09-25T15:17',msg:`Bonjour 
+
+Si cela intéresse 
+
+Place gratuites challenge remplir le stade Jean Bouin pour soutenir le foot féminin 30/09/2026
+
+billetterie.parisfc.fr/fr/access/activation-code
+
+Promo code: PFC-ARSENAL
+
+ ⚽Match: Paris FC vs Arsenal - équipes féminines
+💰: *gratuit* avec code promo 👆
+ 🗓️: Date: Wednesday, September 30
+ 🕑: 18:45 
+ 📍: Stade Jean-Bouin, Paris`},
+{id:'h26-loto-rappel2',d:'2026-09-26',cat:'collecte',v:'loto',title:'Loto : dernières places',l1:'Loto',l2:'dernières places',when:'Samedi 3 octobre',h:'2026-09-26T10:46',msg:`Rappel 
+
+Il reste quelques places pour le loto de samedi prochains 3 octobre organiser par le water-polo.
+A gagner 
+Trotinette électrique
+Tv 140 cm
+Montre connecté et bien d'autres lots.
+
+Pour s'inscrire 
+Il vous suffit de m'envoyer nom et nombre de personnes
+
+Hésiter pas à en faire profiter la famille, amis et voisins 
+Merci par avance
+
+Remy`},
+{id:'h26-partenaire-fermeture',d:'2026-09-29',cat:'info',v:'merci',title:'Partenaire : l’Atelier de la Fermeture',l1:'Partenaire',l2:'Atelier Fermeture',when:'Champagne-sur-Oise',h:'2026-09-29T17:13',msg:`📢 Information partenaire
+
+Bonjour à toutes et à tous,
+
+Notre partenaire Atelier de la Fermeture, situé à Champagne-sur-Oise, 19 av elie baylac est un partenaire qui soutient vos enfants en contribuant financièrement à nos projets.
+
+Il vous propose actuellement une reduction de  1 000 € sur l’achat de cloture ou portail en aluminium, offre valable jusqu’au 31 octobre.
+Si vous êtes intéressés, n’hésitez pas à les contacter au 01 34 70 41 15 en précisant que vous venez de la part de Asvo Water-Polo.
+Merci à eux pour leur soutien et merci à vous !
+À bientôt 😊
+
+Rémy`},
+{id:'h26-photos',d:'2026-10-05',cat:'vie',v:'photo',title:'Séances photos à l’entraînement',l1:'Séances',l2:'photos',when:'Cette semaine',h:'2026-10-05T10:11',msg:`Bonjour  à tous
+
+Nous organisons cette semaine des séances photos de votre enfant dans la piscine
+Elle auront lieu lors de l'entraînement de votre enfant
+
+
+Merci de faire le nécessaire afin que votre enfant soit présent
+
+Merci de votre compréhension 
+
+Remy`},
+{id:'h26-reunion-rappel',d:'2026-10-08',cat:'admin',v:'reunion',title:'Réunion du 12 octobre : rappel',l1:'Réunion',l2:'12 octobre',when:'Lundi 12 octobre',h:'2026-10-08T10:44',msg:`Bonjour à tous
+
+Rappel
+Réunion information le lundi 12 octobre
+Il est important qu'un des parents de chaque enfant   soit présent 
+
+Merci de votre compréhension
+Rémy 
+
+📅 Lundi 12 octobre à 20h
+
+📍 Espace Magallon
+5 rue Bergeret, à L’Isle-Adam
+
+🚗 Pour vous garer, vous pourrez utiliser :
+le parking du gymnase Amellie Mauresmo,
+le parking de la place du marché,
+ou le parking de l’école Albert Camus.
+
+Cette réunion sera l’occasion de vous présenter les informations importantes concernant la saison à venir.`},
+{id:'h26-maillots',d:'2026-10-09',cat:'vie',v:'maillot',title:'Commande de maillots de bain',l1:'Maillots',l2:'du club',when:'Le week-end prochain',h:'2026-10-09T13:50',msg:`📣 COMMANDE DE MAILLOTS DE BAIN – WATER-POLO LILLADAN
+
+Bonjour à tous !
+
+Je vais passer une nouvelle commande de maillots de bain du club le week-end prochain.
+
+👉 La semaine prochaine, les enfants pourront essayer les différentes tailles lors des entraînements, afin de choisir le maillot le mieux adapté et d’éviter toute erreur de taille.
+
+💰 Tarifs :
+
+- Garçons : 39 €
+- Jeunes filles : 57 €
+
+📅 Je prévois de passer la commande le week-end prochain, pour une livraison estimée à la mi-novembre (environ 3 à 4 semaines après la commande).
+
+Merci à tous de prévoir l’essayage la semaine prochaine !
+
+Rémy`},
+{id:'h26-reunion-soir',d:'2026-10-12',cat:'admin',v:'reunion',title:'Réunion ce soir à 20h',l1:'Réunion',l2:'ce soir',when:'Lundi 12 octobre, 20h',h:'2026-10-12T09:06',msg:`Bonjour 
+
+rappel 
+Reunion importante ce soir à 20h
+
+Merci d'avance de votre presence 
+
+Rémy`},
+{id:'h26-chocolats-rappel',d:'2026-10-31',cat:'collecte',v:'chocolat',title:'Chocolats : bons à rendre avant le 5 novembre',l1:'Chocolats',l2:'avant le 5 nov.',when:'Jeudi 5 novembre',h:'2026-10-31T12:05',msg:`Bonjour à tous
+
+J'espère que vous avez passé de bonnes vacances pour ceux qui y etaient🤪
+
+RAPPEL
+vous avez jusqu'à jeudi prochain 5 novembre pour me rapporter le bon de commande des chocolats. 
+
+Pour ceux qui le souhaite, vous pouvez commander directement sur le site
+
+Encore merci pour votre aide
+25% de vos achats sont reversés à l'association 
+
+Rémy`},
+{id:'h26-cotisation-virement',d:'2026-10-31',cat:'admin',v:'cotisation',title:'Cotisation en plusieurs virements : rappel',l1:'Cotisation',l2:'virements',when:'Rappel',h:'2026-10-31T13:46',msg:`Encore moi 😊
+
+Petit rappel pour les ceux qui ont choisi de régler leur cotisation en plusieurs fois par virement bancaire.
+
+Je vous remercie de bien vouloir penser à effectuer vos virements aux dates que vous avez prévues.
+
+En effet, je ne connais pas les dates que chacun a choisies pour ses règlements. Je compte donc sur vous pour respecter vos échéances.
+
+Merci beaucoup pour votre compréhension et votre coopération ! 🙏
+
+Rémy`},
+{id:'h26-sapins-annonce',d:'2026-10-31',cat:'collecte',v:'sapin',title:'Vente de sapins : c’est parti',l1:'Sapins',l2:'2026',when:'Commandes ouvertes',h:'2026-10-31T15:56',msg:`Toujours moi😂
+
+Comme chaque année 
+Je propose la vente de sapins.
+
+Voici l'affiche 
+Hésitez pas à la transmettre à votre famille, amis ou voisins
+
+A chaque sapin vendu,20 à 30 % de la vente sont reversés à l'association pour financer nos différents projets
+
+Merci pour votre aide
+
+Rémy`},
+{id:'h26-piscine-acces',d:'2026-11-04',cat:'info',v:'piscine',title:'Accès difficile à la piscine jeudi',l1:'Piscine',l2:'accès difficile',when:'Jeudi 5 novembre',h:'2026-11-04T11:18',msg:`Bonjour 
+
+Pour information 
+Demain jeudi, galère pour accéder à la piscine`},
+{id:'h26-pas-entrainement',d:'2026-11-06',cat:'info',v:'piscine',title:'Pas d’entraînement le 11 novembre',l1:'Pas',l2:'d’entraînement',when:'Mercredi 11 novembre',h:'2026-11-06T11:08',msg:`Bonjour à tous 
+
+Information
+Pas d'entraînements mercredi 11 novembre 
+Piscine fermé 
+
+Dernière chance aujourd'hui pour les étourdi 🤪
+Vous pouvez encore commander les chocolats directement sur le site
+Je commande demain
+
+Merci
+
+Rémy`},
+{id:'h26-chocolats-site',d:'2026-11-06',cat:'collecte',v:'chocolat',title:'Chocolats : site prolongé jusqu’au 8 novembre',l1:'Chocolats',l2:'site prolongé',when:'Dimanche 8 novembre',h:'2026-11-06T11:47',msg:`Le site des chocolat est fermé. 
+
+Il faut donc m'envoyer le bon en photo que je puisse le rentrer
+
+Merci
+
+J'ai réussi à recouvrir le site jusqu'à dimanche 8 novembre🤪`},
+{id:'h26-gazette',d:'2026-11-12',cat:'info',v:'merci',title:'La gazette du club par mail',l1:'Gazette',l2:'du club',when:'Chaque début de mois',h:'2026-11-12T10:41',msg:`Bonjour à tous
+
+Vous allez recevoir un mail de la part de Asvo water-polo afin de vous inscrire et recevoir chaque début de mois la gazette de club.
+
+A savoir les résultats et les infos qui font vivre notre association
+
+Merci d'avance
+
+Rémy`},
+{id:'h26-site-web',d:'2026-11-13',cat:'info',v:'merci',title:'Nouveau site asvo-waterpolo.fr',l1:'Nouveau',l2:'site web',when:'asvo-waterpolo.fr',h:'2026-11-13T14:40',msg:`Bonjour à tous
+
+Vous pouvez des à présent consulter le nouveau site de asvo .
+https://asvo-waterpolo.fr
+
+Merci à yohan pour son travail.`},
+{id:'h26-sapins-derniers',d:'2026-11-24',cat:'collecte',v:'sapin',title:'Sapins : plus que quelques jours',l1:'Sapins',l2:'derniers jours',when:'Avant le 27 novembre',h:'2026-11-24T09:02',msg:`Bonjour à tous
+
+Plus que quelques jours pour commander votre sapin.
+
+Pour commander 
+M'envoyer un message en notant juste la taille.
+
+Merci
+
+Rémy`},
+
 {id:'sapins26-relance',d:'2026-11-25',cat:'collecte',v:'sapin',title:'Sapins 2026 : derniers jours',l1:'Sapins',l2:'derniers jours',when:'Avant le vendredi 27 novembre',msg:`Bonjour à tous 😊
 
 🎄 Plus que quelques jours pour commander votre sapin Nordmann au profit de l'ASVO !
@@ -870,6 +1171,8 @@ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1
 
 let S={txt:{},sent:{},plan:{},custom:[],del:{},meta:{},cats:{},org:{}};
 try{const r=localStorage.getItem('asvo-msg-v1');if(r)S=Object.assign(S,JSON.parse(r));}catch(_){}
+/* Messages historiques (déjà envoyés sur WhatsApp) : marqués « Envoyé » à leur date réelle */
+EV.forEach(e=>{if(e.h&&S.sent[e.id]==null)S.sent[e.id]=e.h;});
 const evs=()=>EV.filter(e=>!S.del[e.id]).map(e=>S.meta[e.id]?Object.assign({},e,S.meta[e.id]):e).concat(S.custom||[]).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 const PAL=[['#fff0b3','#6b5000'],['#fde0ef','#8a1c4f'],['#e0f4f4','#0b5c5c'],['#ffe7c2','#7a4100'],['#e6f0d6','#3b5a12'],['#ece4f7','#4b2a80'],['#dbe7ff','#1c3f8a'],['#f3e3dc','#6b3320']];
 const cats=()=>{const o=Object.assign({},CAT);for(const [k,v] of Object.entries(S.cats||{}))o[k]=v.name;return o;};
@@ -1635,4 +1938,4 @@ function LIEN(){return 'https://majordomenumerique-tin.github.io/asvo-dev'}
 function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.src:(window.ASVO_LOGO||'')}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
-</script><div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-11-30 01:36</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body></html>
+</script><div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-11-30 01:53</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body></html>
