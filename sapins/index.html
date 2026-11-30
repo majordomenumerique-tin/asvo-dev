@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sapins ASVO 2026</title>
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7f2,#0e1a14);--card:light-dark(#ffffff,#16261d);--ink:light-dark(#10231a,#e8f1ea);
+--mute:light-dark(#4f6358,#9fb3a6);--line:light-dark(#d5e2d7,#2a3f32);
+--pine:#14532d;--pine2:light-dark(#1f6b3c,#2f8a52);--sun:#ffd23f;--err:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.hero{background:var(--pine);color:#fff;padding:28px max(5vw,16px) 64px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,8vw,48px);max-width:14ch}
+.hero p{margin:10px 0 0;max-width:34ch;color:#dcefe2}
+.hero .tag{display:inline-block;background:var(--sun);color:#10231a;font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:12px}
+.hero svg{position:absolute;right:-10px;bottom:-6px;width:min(42vw,210px);height:auto;opacity:.95}
+main{max-width:620px;margin:-40px auto 0;padding:0 16px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgb(0 0 0/.06)}
+.card h2{font-size:22px;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.size{font-weight:700;white-space:nowrap}.price{color:var(--mute);font-size:14px;white-space:nowrap}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;font-weight:700;cursor:pointer}
+.step button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.send:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.step output{width:28px;text-align:center;font-weight:700;font-size:18px}
+.row.on{background:light-dark(#eaf5ec,#1b3324);margin:0 -20px;padding-inline:20px}
+.sub{text-align:right;font-weight:700;min-width:56px;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--ink)}
+.sum b{font-family:"Archivo Black";font-size:clamp(28px,7vw,36px)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.err{color:var(--err);font-size:14px;margin:6px 0 0;min-height:0}
+.info{display:grid;gap:10px}
+.info div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.info dt{color:var(--mute);font-size:14px}.info dd{margin:0;font-weight:600}
+.legal{font-size:13px;color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar>div{max-width:620px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar .t{flex:none;font-weight:700;line-height:1.1}.bar .t span{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.send{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:var(--pine2);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:Archivo,sans-serif}
+.send[aria-disabled=true]{background:light-dark(#b9c7bd,#3a4b40);color:light-dark(#4f6358,#9fb3a6)}
+.send[aria-busy=true]{opacity:.7;cursor:wait}
+.done{display:none;border:2px solid #1fa855}
+.done.show{display:block}
+.done .ref{font-family:"Archivo Black";font-size:30px;letter-spacing:2px;margin:6px 0}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#1fa855;color:#fff;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700;text-decoration:none}
+.again{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:600 15px Archivo,sans-serif;cursor:pointer}
+.ko{background:light-dark(#fde7e7,#3a1616);color:var(--err);border-radius:12px;padding:10px 12px;font-weight:700;margin:0 0 16px;display:none}
+.ko.show{display:block}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font:14px/1.45 ui-monospace,monospace;margin:10px 0 0}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.sub{display:none}}
+@media(prefers-reduced-motion:no-preference){.sum b{transition:transform .2s}.sum b.pop{transform:scale(1.08)}}
+.ray{font:700 15px Archivo,sans-serif;margin:14px 0 6px;color:var(--mut,#555)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="tag" id="tag">Commande avant le 27 novembre</span>
+  <h1 id="h1">Sapins Nordmann de l'ASVO</h1>
+  <p id="acc">Premier choix, bio, production française. Livré avec bûche et filet. Chaque sapin finance les stages et tournois du club.</p>
+  <svg id="tree" viewBox="0 0 200 220" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2f8a52"/><stop offset=".55" stop-color="#1f6b3c"/><stop offset="1" stop-color="#0f3f22"/></linearGradient></defs>
+    <ellipse cx="100" cy="210" rx="80" ry="8" fill="#0b2e18" opacity=".5"/>
+    <rect x="90" y="175" width="20" height="32" rx="3" fill="#7a4a24"/>
+    <path d="M100 8 L150 78 H124 L170 132 H136 L186 186 H14 L64 132 H30 L76 78 H50 Z" fill="url(#g)"/>
+    <path d="M100 8 L76 78 H90 L64 132 H80 L56 186 H14 L64 132 H30 L76 78 H50 Z" fill="#fff" opacity=".08"/>
+    <circle cx="100" cy="10" r="7" fill="#ffd23f"/>
+  </svg>
+</header>
+
+<main>
+  <section class="card done" id="done" aria-live="polite">
+    <h2>Commande enregistrée ✓</h2>
+    <p class="hint">Merci ! Votre commande est bien reçue par le club. Gardez ce numéro :</p>
+    <div class="ref" id="dref"></div>
+    <pre id="msg"></pre>
+    <p class="hint" style="margin-top:12px">Si vous le souhaitez, envoyez aussi une copie à l'organisateur sur WhatsApp (facultatif).</p>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Envoyer une copie sur WhatsApp</a><br>
+    <button class="again" id="again" type="button">Passer une autre commande</button>
+  </section>
+
+  <div class="ko" id="ko" role="alert"></div>
+  <section class="card" id="ferme" hidden><h2>La vente est fermée</h2><p id="fermet">Les commandes de sapins ne sont plus acceptées en ligne. Merci à toutes les familles !</p></section>
+
+  <section class="card" aria-labelledby="t1" id="c1">
+    <h2 id="t1">1. Vos sapins</h2>
+    <p class="hint" id="h1hint">Choisissez une ou plusieurs tailles. Le total se calcule tout seul.</p>
+    <p class="hint" id="charge" aria-live="polite">Chargement des tarifs…</p>
+    <div id="sizes"></div>
+    <div class="sum"><span>Total à régler</span><b id="total">0 €</b></div>
+    <p class="err" id="e-sizes"></p>
+  </section>
+
+  <section class="card" aria-labelledby="t2" id="c2">
+    <h2 id="t2">2. Vos coordonnées</h2>
+    <div class="two">
+      <div><label for="nom">Nom</label><input id="nom" autocomplete="family-name"><p class="err" id="e-nom"></p></div>
+      <div><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"><p class="err" id="e-prenom"></p></div>
+    </div>
+    <label for="tel">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><p class="err" id="e-tel"></p>
+    <label for="enfant">Enfant ASVO qui vous a parlé de la vente <small>(prénom)</small></label><input id="enfant" placeholder="ex. Lucas"><p class="err" id="e-enfant"></p>
+    <label for="equipe">Son équipe <small>(facultatif, utile en cas d'homonyme)</small></label><input id="equipe" placeholder="ex. U13">
+    <label for="pay">Paiement</label>
+    <select id="pay"><option>Chèque</option><option>Espèces</option></select>
+    <label for="note">Remarque <small>(facultatif)</small></label><textarea id="note" rows="2"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="t3">
+    <h2 id="t3">Comment ça se passe</h2>
+    <dl class="info">
+      <div><dt>Commande</dt><dd id="dcmd">Avant le vendredi 27 novembre, avec le bouton ci-dessous.</dd></div>
+      <div><dt>Paiement</dt><dd id="dpay">Chèque (encaissé après réception du sapin) ou espèces, au retrait.</dd></div>
+      <div><dt id="tret">Retrait</dt><dd id="dret">Samedi 5 décembre de 10h à 17h, au 280 rue André Caron, Chambly.</dd></div>
+      <div><dt>Empêché ?</dt><dd id="dwa">Prévenez par WhatsApp : on trouve une solution.</dd></div>
+    </dl>
+    <p class="legal" id="legal">Vos nom, prénom et téléphone sont enregistrés dans le tableau de suivi de la vente, consulté uniquement par les organisateurs de l'ASVO Water-Polo. Ils ne sont transmis à personne et sont effacés après le retrait des sapins (au plus tard le 31 décembre 2026). Pour les consulter ou les faire effacer, écrivez à l'organisateur sur WhatsApp.</p>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div>
+  <div class="t"><span id="count">0 sapin</span><b id="total2">0 €</b></div>
+  <button class="send" id="send" type="button" aria-disabled="true">🎄 Valider ma commande</button>
+</div></div>
+
+<script>
+{
+  // ====== RÉGLAGES ======
+  const EXEC = "https://script.google.com/macros/s/AKfycby12uRTL3wlIfA4FY3YS2CH_GJSYSmPQQvBUXm6t8Hh8eYhCNYTHIm5VvwT4Yhh2H_f/exec";                 // serveur du club (injecté automatiquement)
+  let WHATSAPP = "33626656411", RESP = "";  // responsable (réglé dans le suivi, onglet Tarifs)
+  const LIMITE = "2026-11-27", RETRAIT = "2026-12-05";
+  let SIZES = [["80/100 cm",24],["100/125 cm",32],["125/150 cm",40],["150/175 cm",52],["175/200 cm",61],["200/225 cm",70],["225/250 cm",77]];
+  let DESC = [], RAY = [];
+  // ======================
+
+  const $ = id => document.getElementById(id);
+  let qty = SIZES.map(() => 0);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const VQ = /[?&]v=([a-z0-9]{2,20})/.exec(location.search), V = VQ ? VQ[1] : "sapins", SAP = V === "sapins";
+  const KEY = SAP ? "asvo-sapins-2026-v2" : "asvo-vente-" + V;
+  let INFO = { titre: "Sapins de Noël", emoji: "🎄", unite: ["sapin", "sapins"], retrait: "Samedi 5 décembre de 10h à 17h, 280 rue André Caron à Chambly." };
+  const un = n => INFO.unite[n > 1 ? 1 : 0];
+  if (!SAP) { SIZES = []; qty = []; $("tree").style.display = "none"; $("h1").textContent = "Vente ASVO"; $("acc").textContent = "Chaque commande soutient l'ASVO Water-Polo."; $("t1").textContent = "1. Votre commande"; $("h1hint").textContent = "Choisissez vos articles. Le total se calcule tout seul."; $("tag").textContent = "Chargement…"; $("dcmd").textContent = "Avec le bouton ci-dessous."; $("dwa").textContent = "Prévenez le club par WhatsApp : on trouve une solution."; }
+  const fields = ["nom","prenom","tel","enfant","equipe","pay","note"];
+  const eur = n => (Math.round(n * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2, maximumFractionDigits: 2 }) + " €";
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  if (SAP && today > LIMITE) { $("tag").textContent = "Commandes tardives : sous réserve"; $("dcmd").textContent = "La date limite (27 novembre) est passée : votre commande sera traitée sous réserve de disponibilité."; }
+
+  function dessiner() {
+    $("sizes").innerHTML = SIZES.map(([s,p],i) =>
+    (RAY[i] && RAY[i] !== RAY[i - 1] && new Set(RAY).size > 1 ? `<h3 class="ray">${esc(RAY[i])}</h3>` : "") +
+    `<div class="row" id="r${i}"><div><div class="size">${esc(s)}</div><div class="price">${eur(p)} l'unité${DESC[i] ? " · " + esc(DESC[i]) : ""}</div></div>
+     <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Retirer un ${esc(s)}">−</button><output id="q${i}" aria-live="polite">0</output><button type="button" data-i="${i}" data-d="1" aria-label="Ajouter un ${esc(s)}">+</button></div>
+     <div class="sub" id="s${i}"></div></div>`).join("");
+  }
+  dessiner();
+
+  function save() { if (!store) return; const o = { qn: {} }; SIZES.forEach(([s],i) => { if (qty[i]) o.qn[s] = qty[i]; }); fields.forEach(f => o[f] = $(f).value); try { store.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function load() {
+    try {
+      const o = JSON.parse(store && store.getItem(KEY) || "null"); if (!o) return;
+      if (o.qn) SIZES.forEach(([s],i) => { qty[i] = Math.max(0, Math.min(20, (o.qn[s] | 0))); });
+      fields.forEach(f => { if (typeof o[f] === "string") $(f).value = o[f]; });
+    } catch (e) {}
+  }
+  const total = () => qty.reduce((t,q,i) => t + q * SIZES[i][1], 0);
+  const count = () => qty.reduce((t,q) => t + q, 0);
+  const telOk = v => v.replace(/[\s.\-()]/g, "").match(/^(\+33|0033|0)[1-9]\d{8}$/);
+
+  function message(ref) {
+    const lines = SIZES.map(([s,p],i) => qty[i] ? `• ${qty[i]} × ${s} (${eur(p)}) = ${eur(qty[i]*p)}` : null).filter(Boolean);
+    const eq = $("equipe").value.trim();
+    return [
+      `${INFO.emoji} COMMANDE ${INFO.titre.toUpperCase()} ASVO — ${ref}`, ...lines, `TOTAL : ${eur(total())}`, ``,
+      `Nom : ${$("nom").value.trim().toUpperCase()}`, `Prénom : ${$("prenom").value.trim()}`, `Tél : ${$("tel").value.trim()}`,
+      `Enfant ASVO : ${$("enfant").value.trim()}${eq ? " (" + eq + ")" : ""}`, `Paiement : ${$("pay").value}`,
+      ...($("note").value.trim() ? [`Remarque : ${$("note").value.trim()}`] : []), ``,
+      INFO.retrait
+    ].join("\n");
+  }
+  function errors() {
+    const e = {};
+    if (!count()) e.sizes = SIZES.length ? "Ajoutez au moins un " + un(1) + "." : "Le bon de commande n'est pas encore prêt.";
+    if (!$("nom").value.trim()) e.nom = "Indiquez votre nom.";
+    if (!$("prenom").value.trim()) e.prenom = "Indiquez votre prénom.";
+    if (!telOk($("tel").value)) e.tel = "Numéro à 10 chiffres, ex. 06 12 34 56 78.";
+    if (!$("enfant").value.trim()) e.enfant = "Indiquez le prénom de l'enfant ASVO.";
+    return e;
+  }
+  let shown = false, busy = false;
+  function render() {
+    SIZES.forEach(([s,p],i) => { $("q"+i).textContent = qty[i]; $("s"+i).textContent = qty[i] ? eur(qty[i]*p) : ""; $("r"+i).classList.toggle("on", qty[i] > 0); });
+    const t = eur(total()), c = count();
+    $("total").textContent = t; $("total2").textContent = t;
+    $("count").textContent = c + " " + un(c);
+    const e = errors(), ok = !Object.keys(e).length;
+    ["sizes","nom","prenom","tel","enfant"].forEach(k => $("e-"+k).textContent = shown ? (e[k] || "") : "");
+    $("send").setAttribute("aria-disabled", ok ? "false" : "true");
+    save();
+  }
+  $("sizes").addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-i]"); if (!b) return;
+    const i = +b.dataset.i; qty[i] = Math.max(0, Math.min(20, qty[i] + (+b.dataset.d)));
+    const tb = $("total"); tb.classList.add("pop"); setTimeout(() => tb.classList.remove("pop"), 200);
+    render();
+  });
+  fields.forEach(f => $(f).addEventListener("input", render));
+
+  function envoyer(data) {
+    return new Promise((ok, ko) => {
+      const x = new XMLHttpRequest(); x.open("POST", EXEC, true); x.setRequestHeader("Content-Type", "text/plain;charset=utf-8"); x.withCredentials = false;
+      x.onload = () => { let o; try { o = JSON.parse(x.responseText); } catch (e) { return ko("Réponse du serveur illisible, réessayez."); } o.ok ? ok(o.r) : ko(String(o.e).replace(/^Error:\s*/, "")); };
+      x.onerror = () => ko("Connexion impossible : vérifiez le réseau et réessayez.");
+      x.send(JSON.stringify({ a: data === "infos" ? "infosVente" : "commandeVente", args: data === "infos" ? [V] : [V, data] }));
+    });
+  }
+  $("send").addEventListener("click", () => {
+    if (busy) return;
+    shown = true; render(); $("ko").classList.remove("show");
+    if ($("send").getAttribute("aria-disabled") === "true") {
+      const first = document.querySelector(".err:not(:empty)");
+      if (first) first.parentElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    busy = true; const b = $("send"); b.setAttribute("aria-busy", "true"); b.textContent = "Enregistrement…";
+    const data = { a: {} }; SIZES.forEach(([s],i) => { if (qty[i]) data.a[s] = qty[i]; }); fields.forEach(f => data[f] = $(f).value);
+    envoyer(data).then(r => {
+      const m = message(r.ref) + (r.tard ? "\n(Commande tardive, sous réserve de disponibilité.)" : "");
+      $("dref").textContent = r.ref; $("msg").textContent = m;
+      $("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
+      $("done").classList.add("show"); $("c1").hidden = true; $("c2").hidden = true; $("bar").hidden = true;
+      try { store && store.removeItem(KEY); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }).catch(m => { $("ko").textContent = m; $("ko").classList.add("show"); $("ko").scrollIntoView({ behavior: "smooth", block: "center" }); })
+      .finally(() => { busy = false; b.removeAttribute("aria-busy"); b.textContent = INFO.emoji + " Valider ma commande"; });
+  });
+  $("again").addEventListener("click", () => {
+    qty.fill(0); ["note"].forEach(f => $(f).value = ""); shown = false;
+    $("done").classList.remove("show"); $("c1").hidden = false; $("c2").hidden = false; $("bar").hidden = false; render(); window.scrollTo({ top: 0 });
+  });
+  function fermer(t) { $("ferme").hidden = false; if (t) $("fermet").textContent = t; $("c1").hidden = true; $("c2").hidden = true; $("bar").hidden = true; }
+  function appliquer(r) {
+    if (r.whatsapp) { WHATSAPP = r.whatsapp; RESP = r.prenom || ""; }
+    if (RESP) {
+      const n = WHATSAPP.replace(/^33/, "0").replace(/(\d\d)(?=\d)/g, "$1 ");
+      $("dwa").innerHTML = `Prévenez ${esc(RESP)} sur WhatsApp (<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">${esc(n)}</a>) : on trouve une solution.`;
+      $("wa").textContent = "Envoyer une copie à " + RESP + " sur WhatsApp";
+    }
+    if (Array.isArray(r.articles) && r.articles.length) {
+      const avant = {}; SIZES.forEach(([s],i) => { if (qty[i]) avant[s] = qty[i]; });
+      SIZES = r.articles.map(a => [a.n, Number(a.p) || 0]); DESC = r.articles.map(a => a.d || ""); RAY = r.articles.map(a => a.rayon || "");
+      qty = SIZES.map(([s]) => avant[s] || 0); dessiner();
+    }
+    if (!SAP && r.titre) {
+      INFO = { titre: r.titre, emoji: r.emoji || "🛍️", unite: r.unite || ["article", "articles"], retrait: r.retrait || "" };
+      document.title = r.titre + " – ASVO"; $("h1").textContent = INFO.emoji + " " + r.titre; $("b1") && ($("b1").textContent = INFO.emoji + " Valider ma commande");
+      $("send").textContent = INFO.emoji + " Valider ma commande";
+      $("legal").textContent = "Vos nom, prénom et téléphone sont enregistrés dans le suivi de la vente, consulté uniquement par les organisateurs de l'ASVO Water-Polo. Ils ne sont transmis à personne et sont effacés à la fin de la vente. Pour les consulter ou les faire effacer, écrivez au responsable de la vente sur WhatsApp.";
+      const fr = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      $("tag").textContent = r.limite ? (today > r.limite ? "Commandes tardives : sous réserve" : "Commande avant le " + fr(r.limite)) : "Commandes ouvertes";
+      $("dcmd").textContent = r.limite ? "Avant le " + fr(r.limite) + ", avec le bouton ci-dessous." : "Avec le bouton ci-dessous.";
+      $("dpay").textContent = r.paiement || "—"; $("dret").textContent = r.retrait || "Communiqué par le club."; $("tret").textContent = "Remise";
+      if (Array.isArray(r.pays) && r.pays.length) $("pay").innerHTML = r.pays.map(p => `<option>${esc(p)}</option>`).join("");
+      if (!r.articles.length) { SIZES = []; dessiner(); $("e-sizes").textContent = "Le bon de commande n'est pas encore prêt."; }
+    }
+    if (r.ouverte === false) fermer(`Les commandes ne sont plus acceptées en ligne${RESP ? ". Pour toute question, écrivez à " + RESP + " sur WhatsApp." : "."}`);
+  }
+  load(); render();
+  envoyer("infos").then(r => { appliquer(r || {}); load(); render(); $("charge").hidden = true; })
+    .catch(m => { $("charge").textContent = SAP ? "Tarifs d'origine affichés (connexion lente)." : String(m || "Connexion impossible : rechargez la page."); });
+}
+</script>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-11-30 01:36</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+</html>
