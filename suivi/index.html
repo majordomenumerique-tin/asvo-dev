@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-03 15:34">
+<meta name="version" content="2026-12-03 18:11">
 <title>ASVO – Suivi des ventes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -374,7 +374,8 @@ body.locked>*:not(#acc):not(#dev-bandeau):not(.toast){display:none!important}
   <section id="tab-contacts" hidden>
     <div class="panel">
       <h2>Base de contacts des familles</h2>
-      <p class="hint">Toutes les personnes qui ont commandé, toutes ventes confondues. La base se complète toute seule à chaque commande (sans doublon : même téléphone, même e-mail ou même nom et élève). Réservée aux organisateurs et responsables.</p>
+      <p class="hint">Toutes les personnes qui ont commandé, toutes ventes confondues. La base se complète toute seule à chaque commande (sans doublon : même téléphone, même e-mail ou même nom et élève). Réservée aux organisateurs et responsables (ou aux seuls Responsables si la case ci-dessous est cochée). Ces contacts apparaissent aussi dans les Coordonnées de l’Outil ASVO.</p>
+      <label class="hint" id="ct-acc" style="display:none;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="ct-accb" style="width:20px;height:20px"> 🔒 Visible uniquement par les Responsables</label>
       <div class="tools"><input type="search" id="ct-q" placeholder="Rechercher un nom, un joueur, un téléphone…" aria-label="Rechercher un contact"></div>
       <div class="acts"><button type="button" class="btn" id="ct-xlsx">Exporter les contacts (Excel)</button></div>
       <div id="ct-list"></div>
@@ -1054,8 +1055,10 @@ window.KIT_CONFIG = {
     return ks.filter(function (k) { var c = B[k]; return t && normTel(c.tel) === t; })[0] || ks.filter(function (k) { var c = B[k]; return m && String(c.mail || "").toLowerCase() === m; })[0] ||
       ks.filter(function (k) { var c = B[k]; return n && normTxt((c.nom || "") + " " + (c.prenom || "")) === n && (c.eleves || []).some(function (x) { return e.indexOf(normTxt(x)) >= 0; }); })[0] || null;
   }
+  /* Contacts des ventes réservés aux Responsables (réglage C:clients/_acces) : les autres comptes ne les reçoivent pas et ne les recalculent pas. */
+  function clientsReserve() { return !!(window.PELB_CLIENTS_ACC && window.PELB_CLIENTS_ACC.resp) && window.ASVO_ROLE && window.ASVO_ROLE !== "responsable"; }
   function clientsSync() {
-    if (SYNC_EN) return; var B = window.PELB_CLIENTS || (window.PELB_CLIENTS = {}), ops = [];
+    if (SYNC_EN || clientsReserve()) return; var B = window.PELB_CLIENTS || (window.PELB_CLIENTS = {}), ops = [];
     clientsDeLaVente().forEach(function (g) {
       var k = chercherContact(B, g) || "C:clients/" + g.k, old = B[k], c = old ? JSON.parse(JSON.stringify(old)) : { cree: new Date().toISOString(), eleves: [], classes: [], ventes: {} };
       if (!c.nom && g.nom) c.nom = g.nom; if (!c.prenom && g.prenom) c.prenom = g.prenom; if (!c.tel && g.tel) c.tel = g.tel; if (!c.mail && g.mail) c.mail = g.mail;
@@ -1070,11 +1073,20 @@ window.KIT_CONFIG = {
     lots.reduce(function (p, L) { return p.then(function () { return window.PELB_API("ecrireLot", [L]); }); }, Promise.resolve())
       .then(function () { SYNC_EN = false; if (S.tab === "contacts") renderContacts(); }, function () { SYNC_EN = false; });
   }
+  function reglerAccesClients(v) {
+    if (typeof window.PELB_API !== "function") return;
+    window.PELB_API("ecrireLot", [[{ k: "C:clients/_acces", v: { resp: v, at: new Date().toISOString() } }]]).then(function () { window.PELB_CLIENTS_ACC = { resp: v }; toast(v ? "Contacts réservés aux Responsables" : "Contacts visibles par les organisateurs"); }, function (e) { var cb = $("ct-accb"); if (cb) cb.checked = !v; toast("Non enregistré : " + (e && e.message || "réessayez")); });
+  }
+  document.addEventListener("change", function (ev) { if (ev.target && ev.target.id === "ct-accb") reglerAccesClients(ev.target.checked); });
   function contactsListe() {
     var B = window.PELB_CLIENTS || {};
     return Object.keys(B).map(function (k) { var c = B[k]; c.__k = k; return c; }).sort(function (a, b) { return ((a.nom || "") + (a.eleves || [""])[0]).localeCompare((b.nom || "") + (b.eleves || [""])[0]); });
   }
   function renderContacts() {
+    var acc = $("ct-acc"), resp = window.ASVO_ROLE === "responsable", on = !!(window.PELB_CLIENTS_ACC && window.PELB_CLIENTS_ACC.resp);
+    if (acc) { acc.style.display = resp ? "flex" : "none"; var cb = $("ct-accb"); if (cb) cb.checked = on; }
+    if (clientsReserve()) { $("ct-list").innerHTML = '<p class="hint">🔒 Les contacts des familles sont réservés aux Responsables.</p>'; $("ct-xlsx").hidden = true; return; }
+    $("ct-xlsx").hidden = false;
     var q = normTxt($("ct-q").value), L = contactsListe().filter(function (c) { return !q || normTxt([c.nom, c.prenom, c.tel, c.mail].concat(c.eleves || [], c.classes || []).join(" ")).indexOf(q) >= 0; });
     $("ct-list").innerHTML = '<p class="hint">' + L.length + " contact" + (L.length > 1 ? "s" : "") + (q ? " trouvé" + (L.length > 1 ? "s" : "") : " dans la base") + "</p>" + '<div class="cl-list">' + L.map(function (c) {
       var vs = Object.keys(c.ventes || {}).map(function (v) { return c.ventes[v].titre || v; });
@@ -1204,7 +1216,7 @@ window.KIT_CONFIG = {
   function enImage(f) {
     if (f.type !== "application/pdf") return Promise.resolve(f);
     return loadLib("pdf.min.js", "pdfjsLib").then(function (L) {
-      if (L.GlobalWorkerOptions && !L.GlobalWorkerOptions.workerSrc) L.GlobalWorkerOptions.workerSrc = libBase() + "pdf.worker.min.js";
+      if (L.GlobalWorkerOptions && !L.GlobalWorkerOptions.workerSrc) L.GlobalWorkerOptions.workerSrc = (window.KIT_LIBS && window.KIT_LIBS["pdf.worker.min.js"]) || libBase() + "pdf.worker.min.js";
       return f.arrayBuffer().then(function (buf) { return L.getDocument({ data: new Uint8Array(buf) }).promise; });
     }).then(function (doc) { return doc.getPage(1); }).then(function (pg) {
       var v0 = pg.getViewport({ scale: 1 }), k = Math.min(3, 2200 / Math.max(v0.width, v0.height)), v = pg.getViewport({ scale: k });
@@ -1439,7 +1451,7 @@ window.KIT_CONFIG = {
   function loadLib(file, glob) {
     return new Promise(function (res, rej) {
       if (window[glob]) return res(window[glob]);
-      var s = document.createElement("script"); s.src = libBase() + file;
+      var s = document.createElement("script"); s.src = (window.KIT_LIBS && window.KIT_LIBS[file]) || libBase() + file;
       s.onload = function () { window[glob] ? res(window[glob]) : rej(new Error(file)); }; s.onerror = function () { rej(new Error(file)); };
       document.head.appendChild(s);
     });
@@ -2013,6 +2025,7 @@ function demarrer(){if(started)return location.reload();body('<p class="aaide">C
    else if(k==='J')J=v;
    else if((m=/^S:([a-z]+):(.*)$/.exec(k))){if(!S[m[1]]||typeof S[m[1]]!=='object'||Array.isArray(S[m[1]]))S[m[1]]={};S[m[1]][m[2]]=v}
    else if((m=/^C:(contacts|notes|lettres|orders|vente)\/(.+)$/.exec(k)))COLL[m[1]][m[2]]=v;
+   else if(k==='C:clients/_acces')window.PELB_CLIENTS_ACC=v||{};
    else if(k.indexOf('C:clients/')===0&&v)CLIENTS[k]=v});
   try{lsSet('asvo-msg-v1',JSON.stringify(S));if(J)lsSet('asvo-jalons-v1',JSON.stringify(J));else lsRem('asvo-jalons-v1')}catch(x){}
   document.body.classList.remove('locked');started=true;
@@ -2123,5 +2136,5 @@ function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
 </script>
-<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-03 15:34</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-03 18:11</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
 </html>
