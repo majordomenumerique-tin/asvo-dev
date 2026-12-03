@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-01 04:28">
+<meta name="version" content="2026-12-03 11:34">
 <title>ASVO – Suivi des ventes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2002,7 +2002,7 @@ function ecranInit(){body('<h2>Première installation</h2><p class="aaide">Aucun
 var COLL={contacts:{},notes:{},lettres:{},orders:{},vente:{}},SUBS={contacts:[],notes:[],lettres:[],orders:[],vente:[]};window.ASVO_COLL=COLL;
 var ls=window.localStorage,lsSet=ls.setItem.bind(ls),lsRem=ls.removeItem.bind(ls);
 function demarrer(){if(started)return location.reload();body('<p class="aaide">Chargement des données du club…</p>');
- run('etatWeb').then(function(o){ME=o.moi;REV=o.rev;
+ run('etatWeb').then(function(o){ME=o.moi;REV=o.rev;window.ASVO_ROLE=ME.role;
   if(ME.role==='information'&&typeof window.__INFOS!=='function'){location.replace((LIEN()||'')+'/');return}
   var EQI=ME.role==='responsable'||ME.role==='organisateur';if(APERCU&&!EQI)APERCU=false;
   if(ME.role==='lecture'&&window.ASVO_PAGE==='suivi'){document.body.classList.remove('locked');var a0=$('acc');if(a0)a0.remove();document.body.innerHTML='<div style="max-width:560px;margin:60px auto;padding:20px;font:16px Nunito,system-ui,sans-serif;text-align:center"><h2>Suivi des commandes</h2><p>Le suivi des commandes est réservé aux Organisateurs et aux Responsables, car il contient des noms et des téléphones.</p><p><a href="'+esc((LIEN()||'')+'/')+'">← Revenir à l’outil ASVO</a></p></div>';return}
@@ -2123,5 +2123,5 @@ function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
 </script>
-<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-01 04:28</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-03 11:34</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
 </html>
