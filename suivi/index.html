@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-14 17:40">
+<meta name="version" content="2026-12-14 18:20">
 <title>ASVO – Suivi des ventes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -263,6 +263,8 @@ body.locked>*:not(#acc):not(#dev-bandeau):not(.toast){display:none!important}
 @media(max-width:700px){.ubtn{order:0;margin-left:0;padding:6px 10px}.ubtn small,.ubtn .unom{display:none}}
 
 .ainv{background:#f3f9ff;border:1px solid #cfe3f5;border-radius:12px;padding:10px 12px;margin:10px 0}.ainv h3{margin:0 0 4px}.afam{margin:10px 0}.afam summary{cursor:pointer;font-weight:800;padding:8px 0}.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+
+.uoutil{order:8;margin-left:auto}.uoutil+.ubtn,.uoutil~#ubtn{margin-left:6px}@media(max-width:700px){.top-in{flex-wrap:wrap;row-gap:6px}.uoutil{order:0;margin-left:auto;padding:6px 10px;font-size:13px}.uoutil .uol{display:none}#k-cmdlink{font-size:13px;padding:6px 10px}}
 
 .top-in .ubtn{margin-left:8px}
 .vbar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 16px}.vrow{display:flex;gap:10px;align-items:center}.vrow label{font-weight:800;margin:0}.vrow select{flex:1;font-size:17px;font-weight:700}.vacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vacts .btn{min-height:40px;font-size:14px}#vform{margin:12px 0 0}.v-cherche{margin:4px 0 10px}.v-cherche .rres{margin:6px 0 0}.rres{display:grid;gap:6px;max-height:320px;overflow:auto}.rit{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;font:15px Nunito,sans-serif;cursor:pointer;min-height:44px}.rit:hover,.rit:focus-visible{border-color:var(--blue)}.rit small{color:var(--mut);font-size:13px}.rnone{color:var(--mut);font-size:14px;margin:0}
@@ -2109,7 +2111,9 @@ function toast(t){var el=$('toast');if(!el)return;el.textContent=t;el.classList.
 /* ---------- Barre utilisateur et menu ---------- */
 function barreUtilisateur(){var n=document.querySelector('.snavin')||document.querySelector('.top-in');if(!n||$('ubtn'))return;var b=document.createElement('button');b.id='ubtn';b.className='ubtn';b.type='button';
  if(!APERCU&&ME.role!=='information'&&(ME.role==='responsable'||ME.role==='organisateur')&&typeof window.__INFOS==='function'){var r=document.createElement('a');r.id='uret';r.className='ubtn';r.href='?vue=familles';r.style.textDecoration='none';r.textContent='👪 Page des familles';setTimeout(function(){if(b.parentNode&&!$('uret'))b.parentNode.insertBefore(r,b)},0)}
- b.innerHTML='👤 <span class="unom">'+esc(ME.prenom||ME.id)+'</span> <small>'+esc(ROLES[ME.role]||'')+'<span id="ustat"></span></small>';b.onclick=menu;var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b)}
+ b.innerHTML='👤 <span class="unom">'+esc(ME.prenom||ME.id)+'</span> <small>'+esc(ROLES[ME.role]||'')+'<span id="ustat"></span></small>';b.onclick=menu;var br=n.querySelector('.brand');
+ if(window.ASVO_PAGE==='suivi'&&!$('uoutil')){var ro=document.createElement('a');ro.id='uoutil';ro.className='ubtn uoutil';ro.href=(LIEN()||'')+'/';ro.style.textDecoration='none';ro.innerHTML='← <span class="uol">Outil </span>ASVO';if(br&&br.nextSibling)n.insertBefore(ro,br.nextSibling);else n.appendChild(ro)}
+if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b)}
 function ov(h){fermer();var o=document.createElement('div');o.className='aov';o.id='aov';o.innerHTML='<div class="apan" role="dialog" aria-modal="true">'+h+'</div>';o.addEventListener('click',function(e){if(e.target===o)fermer()});document.body.appendChild(o);document.addEventListener('keydown',escF)}
 function escF(e){if(e.key==='Escape')fermer()}
 function fermer(){var o=$('aov');if(o)o.remove();document.removeEventListener('keydown',escF)}
@@ -2156,5 +2160,5 @@ function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
 </script>
-<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-14 17:40</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-14 18:20</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
 </html>
