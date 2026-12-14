@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-03 18:11">
+<meta name="version" content="2026-12-14 17:34">
 <title>ASVO – Suivi des ventes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2027,11 +2027,13 @@ function demarrer(){if(started)return location.reload();body('<p class="aaide">C
    else if((m=/^C:(contacts|notes|lettres|orders|vente)\/(.+)$/.exec(k)))COLL[m[1]][m[2]]=v;
    else if(k==='C:clients/_acces')window.PELB_CLIENTS_ACC=v||{};
    else if(k.indexOf('C:clients/')===0&&v)CLIENTS[k]=v});
-  try{lsSet('asvo-msg-v1',JSON.stringify(S));if(J)lsSet('asvo-jalons-v1',JSON.stringify(J));else lsRem('asvo-jalons-v1')}catch(x){}
-  document.body.classList.remove('locked');started=true;
+  /* Modifications non envoyées (marque asvoDirty, ex. iPhone hors ligne) : on les garde et on les renvoie au lieu de les écraser */
+  var garder=0;try{if(ls.getItem('asvoDirty')==='1'&&ME.role!=='lecture'){var L0=etatDocs();Object.keys(L0).forEach(function(k){if(LAST[k]!==JSON.stringify(L0[k])){garder++;if(k==='J')J=L0[k];else if(k==='S:custom')S.custom=L0[k];else{var mm=/^S:([a-z]+):(.*)$/.exec(k);if(mm){if(!S[mm[1]]||typeof S[mm[1]]!=='object'||Array.isArray(S[mm[1]]))S[mm[1]]={};S[mm[1]][mm[2]]=L0[k]}}}})}}catch(x){}
+  try{lsSet('asvo-msg-v1',JSON.stringify(S));if(J)lsSet('asvo-jalons-v1',JSON.stringify(J));else lsRem('asvo-jalons-v1');if(!garder)lsRem('asvoDirty')}catch(x){}
+  document.body.classList.remove('locked');started=true;if(garder)setTimeout(envoyer,400);
   if(ME.role==='lecture')document.body.classList.add('ro');
   try{window.__START()}catch(e){console.error(e)}
-  barreUtilisateur();setInterval(verifier,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)verifier()});
+  barreUtilisateur();setInterval(verifier,15000);try{var sy=sessionStorage.getItem('asvoScroll');if(sy){sessionStorage.removeItem('asvoScroll');setTimeout(function(){window.scrollTo(0,+sy||0)},600)}}catch(x){}document.addEventListener('visibilitychange',function(){if(!document.hidden)verifier()});
  }).catch(function(e){if(String(e.message).indexOf('SESSION')<0&&!ME)body('<div class="amsg err">'+esc(e.message)+'</div><button class="btn pri" onclick="location.reload()">Réessayer</button>')})}
 
 /* ---------- Envoi des modifications (diff par rubrique) ---------- */
@@ -2039,7 +2041,7 @@ var tmr=null,pending=false,sending=false,mine={};
 function etatDocs(){var out={},S={},J=null;try{S=JSON.parse(ls.getItem('asvo-msg-v1')||'{}')}catch(x){}try{J=JSON.parse(ls.getItem('asvo-jalons-v1')||'null')}catch(x){}
  Object.keys(S).forEach(function(r){var v=S[r];if(r==='custom'){if(Array.isArray(v)&&v.length)out['S:custom']=v;return}if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).forEach(function(s){if(v[s]!=null)out['S:'+r+':'+s]=v[s]})});
  if(J)out.J=J;return out}
-function planifier(){pending=true;clearTimeout(tmr);tmr=setTimeout(envoyer,700)}
+function planifier(){pending=true;try{lsSet('asvoDirty','1')}catch(x){}clearTimeout(tmr);tmr=setTimeout(envoyer,700)}
 function envoyer(){if(!started||!ME||ME.role==='information')return;if(sending){planifier();return}pending=false;
  var cur=etatDocs(),ops=[];
  Object.keys(cur).forEach(function(k){var s=JSON.stringify(cur[k]);if(LAST[k]!==s)ops.push({k:k,v:cur[k],s:s})});
@@ -2047,9 +2049,21 @@ function envoyer(){if(!started||!ME||ME.role==='information')return;if(sending){
  if(!ops.length)return;
  if(ME.role==='lecture'){toast('Compte en consultation : vos modifications ne sont pas enregistrées');return}
  sending=true;etat('Enregistrement…');
- run('ecrireLot',[ops.map(function(o){return {k:o.k,v:o.v}})]).then(function(r){ops.forEach(function(o){if(o.v==null)delete LAST[o.k];else LAST[o.k]=o.s});REV=r.rev;mine[r.rev]=1;sending=false;etat('')})
+ run('ecrireLot',[ops.map(function(o){return {k:o.k,v:o.v}})]).then(function(r){ops.forEach(function(o){if(o.v==null)delete LAST[o.k];else LAST[o.k]=o.s});REV=r.rev;mine[r.rev]=1;sending=false;etat('');if(!pending)try{lsRem('asvoDirty')}catch(x){}})
  .catch(function(e){sending=false;etat('');toast(e.message.indexOf('SESSION')>=0?'Session expirée : reconnectez-vous':'Non enregistré : '+e.message)})}
-ls.setItem=function(k,v){lsSet(k,v);if(started&&(k==='asvo-msg-v1'||k==='asvo-jalons-v1'))planifier()};
+var SYNCK=['asvo-msg-v1','asvo-jalons-v1'];
+var fSet=function(k,v){lsSet(k,v);if(started&&SYNCK.indexOf(k)>=0)planifier()},fRem=function(k){lsRem(k);if(started&&SYNCK.indexOf(k)>=0)planifier()};
+try{ls.setItem=fSet;ls.removeItem=fRem}catch(x){}
+/* Safari (iPhone, iPad, Mac) ignore le remplacement direct : interception au niveau du prototype */
+if(ls.setItem!==fSet){try{var pS=Storage.prototype.setItem,pR=Storage.prototype.removeItem;
+ Storage.prototype.setItem=function(k,v){if(this===ls)return fSet(String(k),String(v));return pS.call(this,k,v)};
+ Storage.prototype.removeItem=function(k){if(this===ls)return fRem(String(k));return pR.call(this,k)}}catch(x){}}
+/* Filet de sécurité : toute différence entre l'état local et le dernier état envoyé part toutes les 3 s et à la fermeture */
+function verifLocal(){if(!started||!ME||sending||pending||ME.role==='lecture'||ME.role==='information')return;var cur=etatDocs(),diff=false;
+ Object.keys(cur).forEach(function(k){if(LAST[k]!==JSON.stringify(cur[k]))diff=true});
+ Object.keys(LAST).forEach(function(k){if(/^(S:|J$)/.test(k)&&!(k in cur))diff=true});
+ if(diff){try{lsSet('asvoDirty','1')}catch(x){}envoyer()}}
+setInterval(verifLocal,3000);document.addEventListener('visibilitychange',function(){if(document.hidden)verifLocal()});window.addEventListener('pagehide',verifLocal);
 window.addEventListener('beforeunload',function(e){if(pending||sending){envoyer();e.preventDefault();e.returnValue=''}});
 
 /* ---------- Coordonnées, notes, lettres : remplace la base Claude ---------- */
@@ -2081,7 +2095,12 @@ window.claude={use:function(n){if(n==='db')return Promise.resolve(DB);if(n==='do
 
 /* ---------- Mises à jour faites par les autres ---------- */
 var bandeauVu=0;
-function verifier(){if(!ME||document.hidden)return;run('version').then(function(v){if(v.rev>REV&&!mine[v.rev]&&bandeauVu!==v.rev){bandeauVu=v.rev;var b=$('syncb');if(!b){b=document.createElement('div');b.id='syncb';b.className='syncb';document.body.appendChild(b)}
+function propre(){var cur=etatDocs(),ok=true;Object.keys(cur).forEach(function(k){if(LAST[k]!==JSON.stringify(cur[k]))ok=false});return ok}
+function saisie(){var a=document.activeElement;return !!a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable)}
+function verifier(){if(!ME||document.hidden)return;run('version').then(function(v){
+ /* Mise à jour automatique si rien n'est en cours de saisie ni en attente d'envoi */
+ if(v.rev>REV&&!mine[v.rev]&&!pending&&!sending&&!saisie()&&!document.querySelector('dialog[open],.aov,#bulkov:not([hidden])')&&propre()){try{sessionStorage.setItem('asvoScroll',String(window.scrollY||0))}catch(x){}location.reload();return}
+ if(v.rev>REV&&!mine[v.rev]&&bandeauVu!==v.rev){bandeauVu=v.rev;var b=$('syncb');if(!b){b=document.createElement('div');b.id='syncb';b.className='syncb';document.body.appendChild(b)}
  b.innerHTML='🔄 Modifié par '+esc(v.par||'un membre')+' <button>Actualiser</button>';b.querySelector('button').onclick=function(){if(pending||sending){envoyer();setTimeout(function(){location.reload()},1500)}else location.reload()}}}).catch(function(){})}
 function etat(t){var u=$('ustat');if(u)u.textContent=t?' · '+t:''}
 function toast(t){var el=$('toast');if(!el)return;el.textContent=t;el.classList.add('on','show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on','show')},3200)}
@@ -2136,5 +2155,5 @@ function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
 </script>
-<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-03 18:11</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-14 17:34</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
 </html>
