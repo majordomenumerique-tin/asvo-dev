@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-14 18:22">
+<meta name="version" content="2026-12-14 18:24">
 <title>ASVO – Suivi des ventes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1080,6 +1080,13 @@ window.KIT_CONFIG = {
     window.PELB_API("ecrireLot", [[{ k: "C:clients/_acces", v: { resp: v, at: new Date().toISOString() } }]]).then(function () { window.PELB_CLIENTS_ACC = { resp: v }; toast(v ? "Contacts réservés aux Responsables" : "Contacts visibles par les organisateurs"); }, function (e) { var cb = $("ct-accb"); if (cb) cb.checked = !v; toast("Non enregistré : " + (e && e.message || "réessayez")); });
   }
   document.addEventListener("change", function (ev) { if (ev.target && ev.target.id === "ct-accb") reglerAccesClients(ev.target.checked); });
+  /* 🔒 fiche par fiche (Responsables) : le serveur ne transmet plus ce contact aux autres comptes et ignore leurs écritures dessus */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-clock]"); if (!b || window.ASVO_ROLE !== "responsable" || typeof window.PELB_API !== "function") return;
+    var k = b.getAttribute("data-clock"), B = window.PELB_CLIENTS || {}, c = B[k]; if (!c) return;
+    var n = JSON.parse(JSON.stringify(c)); delete n.__k; n.resp = !c.resp; n.maj = new Date().toISOString();
+    window.PELB_API("ecrireLot", [[{ k: k, v: n }]]).then(function () { B[k] = n; renderContacts(); toast(n.resp ? "Contact réservé aux Responsables" : "Contact visible par les organisateurs"); }, function (e) { toast("Non enregistré : " + (e && e.message || "réessayez")); });
+  });
   function contactsListe() {
     var B = window.PELB_CLIENTS || {};
     return Object.keys(B).map(function (k) { var c = B[k]; c.__k = k; return c; }).sort(function (a, b) { return ((a.nom || "") + (a.eleves || [""])[0]).localeCompare((b.nom || "") + (b.eleves || [""])[0]); });
@@ -1092,10 +1099,10 @@ window.KIT_CONFIG = {
     var q = normTxt($("ct-q").value), L = contactsListe().filter(function (c) { return !q || normTxt([c.nom, c.prenom, c.tel, c.mail].concat(c.eleves || [], c.classes || []).join(" ")).indexOf(q) >= 0; });
     $("ct-list").innerHTML = '<p class="hint">' + L.length + " contact" + (L.length > 1 ? "s" : "") + (q ? " trouvé" + (L.length > 1 ? "s" : "") : " dans la base") + "</p>" + '<div class="cl-list">' + L.map(function (c) {
       var vs = Object.keys(c.ventes || {}).map(function (v) { return c.ventes[v].titre || v; });
-      return '<div class="cl-row"><div class="cl-txt"><b>' + esc(((c.nom || "").toUpperCase() + " " + (c.prenom || "")).trim() || (c.eleves || [])[0] || "Sans nom") + "</b>" +
+      return '<div class="cl-row"><div class="cl-txt"><b>' + esc(((c.nom || "").toUpperCase() + " " + (c.prenom || "")).trim() || (c.eleves || [])[0] || "Sans nom") + "</b>" + (c.resp ? ' <span title="Visible uniquement par les Responsables">🔒</span>' : "") +
         ((c.eleves || []).length ? " · élève : " + esc(c.eleves.join(", ")) : "") + ((c.classes || []).length ? " · " + esc(c.classes.join(", ")) : "") +
         '<div class="cl-meta">' + [c.tel ? '<a href="tel:+' + esc(K.telIntl(c.tel)) + '">' + esc(c.tel) + "</a>" : "", c.mail ? '<a href="mailto:' + esc(c.mail) + '">' + esc(c.mail) + "</a>" : "", vs.length ? "ventes : " + esc(vs.join(", ")) : ""].filter(Boolean).join(" · ") + "</div></div>" +
-        '<div class="cl-acts">' + (K.telOk(c.tel) ? '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(K.telIntl(c.tel)) + '">WhatsApp</a><a class="btn" href="sms:+' + esc(K.telIntl(c.tel)) + '">SMS</a>' : "") + (c.mail ? '<a class="btn" href="mailto:' + esc(c.mail) + '">Mail</a>' : "") + "</div></div>";
+        '<div class="cl-acts">' + (resp ? '<button class="btn" type="button" data-clock="' + esc(c.__k) + '" aria-pressed="' + (c.resp ? "true" : "false") + '" title="' + (c.resp ? "Visible uniquement par les Responsables : appuyer pour rendre visible" : "Réserver ce contact aux Responsables") + '">' + (c.resp ? "🔒" : "🔓") + "</button>" : "") + (K.telOk(c.tel) ? '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/' + esc(K.telIntl(c.tel)) + '">WhatsApp</a><a class="btn" href="sms:+' + esc(K.telIntl(c.tel)) + '">SMS</a>' : "") + (c.mail ? '<a class="btn" href="mailto:' + esc(c.mail) + '">Mail</a>' : "") + "</div></div>";
     }).join("") + "</div>";
   }
   function exporterContacts() {
@@ -2160,5 +2167,5 @@ function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
 </script>
-<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-14 18:22</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-14 18:24</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
 </html>
