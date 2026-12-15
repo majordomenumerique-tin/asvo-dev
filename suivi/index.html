@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="2026-12-14 18:35">
+<meta name="version" content="2026-12-15 22:03">
 <title>ASVO – Suivi des ventes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2020,7 +2020,7 @@ function ecranInit(){body('<h2>Première installation</h2><p class="aaide">Aucun
   appel('initialiser',[$('ip').value,$('in').value,$('ii').value,$('ic').value],function(){appel('connexion',[$('ii').value,$('ic').value],function(o){memJeton(o.jeton);demarrer()},function(m){msg('im',m,'err')})},function(m){msg('im',m,'err')})}}
 
 /* ---------- Chargement des données et démarrage de l'outil ---------- */
-var COLL={contacts:{},notes:{},lettres:{},orders:{},vente:{}},SUBS={contacts:[],notes:[],lettres:[],orders:[],vente:[]};window.ASVO_COLL=COLL;
+var COLL={contacts:{},notes:{},lettres:{},orders:{},vente:{},cotis:{}},SUBS={contacts:[],notes:[],lettres:[],orders:[],vente:[],cotis:[]};window.ASVO_COLL=COLL;
 var ls=window.localStorage,lsSet=ls.setItem.bind(ls),lsRem=ls.removeItem.bind(ls);
 function demarrer(){if(started)return location.reload();body('<p class="aaide">Chargement des données du club…</p>');
  run('etatWeb').then(function(o){ME=o.moi;REV=o.rev;window.ASVO_ROLE=ME.role;
@@ -2033,7 +2033,7 @@ function demarrer(){if(started)return location.reload();body('<p class="aaide">C
    if(k==='S:custom')S.custom=Array.isArray(v)?v:[];
    else if(k==='J')J=v;
    else if((m=/^S:([a-z]+):(.*)$/.exec(k))){if(!S[m[1]]||typeof S[m[1]]!=='object'||Array.isArray(S[m[1]]))S[m[1]]={};S[m[1]][m[2]]=v}
-   else if((m=/^C:(contacts|notes|lettres|orders|vente)\/(.+)$/.exec(k)))COLL[m[1]][m[2]]=v;
+   else if((m=/^C:(contacts|notes|lettres|orders|vente|cotis)\/(.+)$/.exec(k)))COLL[m[1]][m[2]]=v;
    else if(k==='C:clients/_acces')window.PELB_CLIENTS_ACC=v||{};
    else if(k.indexOf('C:clients/')===0&&v)CLIENTS[k]=v;
    else if(k.indexOf('P:')===0)window.ASVO_PUB[k]=v});
@@ -2085,16 +2085,17 @@ function snap(c){var out=[];Object.keys(COLL[c]).forEach(function(id){var d=COLL
 function emit(c){SUBS[c].forEach(function(f){try{f(snap(c))}catch(x){console.error(x)}})}
 function errC(m){var e=new Error(m);e.code=/consultation|réservée|Seuls/.test(m)?'invalid_argument':'other';return e}
 var DB={collection:function(c){return {doc:function(id){return DB.doc(c+'/'+id)},onSnapshot:function(cb){SUBS[c]=SUBS[c]||[];SUBS[c].push(cb);setTimeout(function(){cb(snap(c))},0);return function(){}}}},
- doc:function(p){var m=/^(contacts|notes|lettres|orders|vente)\/(.+)$/.exec(p);if(m&&m[1]==='vente'){m[2]=venteId(m[2]);p='vente/'+m[2]}return {
+ doc:function(p){var m=/^(contacts|notes|lettres|orders|vente|cotis)\/(.+)$/.exec(p);if(m&&m[1]==='vente'){m[2]=venteId(m[2]);p='vente/'+m[2]}return {
   set:function(d){if(!m)return Promise.reject(errC('Chemin inconnu'));if(m[1]==='orders'&&venteCode()&&venteCode()!=='sapins'&&d&&!d.v){d=JSON.parse(JSON.stringify(d));d.v=venteCode()}if(ME.role==='lecture')return Promise.reject(errC('Compte en consultation'));
    if(m[1]==='contacts'&&ME.role!=='responsable'){toast('Seuls les Responsables modifient les coordonnées');return Promise.reject(errC('Seuls les Responsables modifient les coordonnées'))}
+   if(m[1]==='cotis'&&ME.role!=='responsable')return Promise.reject(errC('Seuls les Responsables gèrent les cotisations'));
    var k='C:'+p;etat('Enregistrement…');return run('ecrireLot',[[{k:k,v:d}]]).then(function(r){COLL[m[1]][m[2]]=d;LAST[k]=JSON.stringify(d);REV=r.rev;mine[r.rev]=1;etat('');emit(m[1])}).catch(function(e){etat('');throw errC(e.message)})},
   delete:function(){if(!m)return Promise.reject(errC('Chemin inconnu'));if(m[1]==='contacts'&&ME.role!=='responsable'){toast('Seuls les Responsables modifient les coordonnées');return Promise.reject(errC('réservée'))}
    var k='C:'+p;return run('ecrireLot',[[{k:k,v:null}]]).then(function(r){delete COLL[m[1]][m[2]];delete LAST[k];REV=r.rev;mine[r.rev]=1;emit(m[1])}).catch(function(e){throw errC(e.message)})}}}};
 /* Appel direct au serveur pour les modules du kit (bons reçus, lecture automatique, base clients) — même nom que dans le PELB */
 var CLIENTS=window.PELB_CLIENTS={};
 window.PELB_API=window.ASVO_API=function(fn,args){return run(fn,args).then(function(r){if(fn==='ecrireLot'&&r&&r.rev){REV=r.rev;mine[r.rev]=1}return r})};
-window.ASVO_ECRIRE=function(k,v){if(!ME||ME.role==='lecture')return Promise.reject(errC('Compte en consultation'));return run('ecrireLot',[[{k:k,v:v}]]).then(function(r){var m=/^C:(contacts|notes|lettres|orders|vente)\/(.+)$/.exec(k);if(m){if(v==null)delete COLL[m[1]][m[2]];else COLL[m[1]][m[2]]=v}if(v==null)delete LAST[k];else LAST[k]=JSON.stringify(v);REV=r.rev;mine[r.rev]=1;return r}).catch(function(e){throw errC(e.message)})};
+window.ASVO_ECRIRE=function(k,v){if(!ME||ME.role==='lecture')return Promise.reject(errC('Compte en consultation'));return run('ecrireLot',[[{k:k,v:v}]]).then(function(r){var m=/^C:(contacts|notes|lettres|orders|vente|cotis)\/(.+)$/.exec(k);if(m){if(v==null)delete COLL[m[1]][m[2]];else COLL[m[1]][m[2]]=v}if(v==null)delete LAST[k];else LAST[k]=JSON.stringify(v);REV=r.rev;mine[r.rev]=1;return r}).catch(function(e){throw errC(e.message)})};
 /* Publication de la page des familles : seules les rubriques P: qui ont changé sont envoyées */
 window.ASVO_PUBLIER=function(N){if(!ME||(ME.role!=='organisateur'&&ME.role!=='responsable'))return;var ops=[];
  Object.keys(N).forEach(function(k){var s=JSON.stringify(N[k]);if(LAST[k]!==s)ops.push({k:k,v:N[k],s:s})});
@@ -2167,5 +2168,5 @@ function LOGO_SRC(){var i=document.querySelector('.snav .brand img');return i?i.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
 })();
 </script>
-<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-14 18:35</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
+<div id="dev-bandeau" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#c2410c;color:#fff;font:700 13px Nunito,Arial,sans-serif;text-align:center;padding:6px 10px;box-shadow:0 -2px 8px rgba(0,0,0,.25)">🧪 VERSION DE TEST — données de test, séparées du vrai ASVO · ne pas diffuser · version du 2026-12-15 22:03</div><script>document.title="[TEST] "+document.title;document.documentElement.style.paddingBottom="34px";</script></body>
 </html>
